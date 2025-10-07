@@ -14,23 +14,6 @@ export function PhaseTimeline({ phases, selectedPhaseId, onPhaseSelect, governan
   return (
     <div className="sticky top-0 z-10 bg-white border-b border-gray-200 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        {governanceType && (
-          <div className="mb-3 flex items-center justify-center">
-            <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium ${
-              governanceType === 'templated'
-                ? 'bg-[#00A3E0]/10 text-[#00A3E0] border border-[#00A3E0]/30'
-                : 'bg-[#BA4B9C]/10 text-[#BA4B9C] border border-[#BA4B9C]/30'
-            }`}>
-              {governanceType === 'templated' && <Zap size={16} />}
-              <span>
-                {governanceType === 'templated' ? 'Governance Templated' : 'Full Governance'} Pathway
-              </span>
-              {governanceType === 'templated' && (
-                <span className="text-xs bg-[#00A3E0]/20 px-2 py-0.5 rounded">Fast Track</span>
-              )}
-            </div>
-          </div>
-        )}
         <div className="flex items-center justify-between overflow-x-auto pb-2">
           {phases.map((phase, index) => {
             const isSelected = phase.id === selectedPhaseId;

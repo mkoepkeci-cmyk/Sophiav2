@@ -88,20 +88,10 @@ function App() {
       />
 
       <main className="flex-1">
-        {/* Compact Governance Type Selector Hero */}
+        {/* Comparison Toggle Button - Centered */}
         <div className="bg-[#56565B] border-b border-gray-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <div className="flex flex-col items-center gap-3">
-              <div className="w-full max-w-2xl">
-                <GovernanceTypeSelector
-                  selectedTypeId={selectedGovernanceTypeId}
-                  onSelect={setSelectedGovernanceTypeId}
-                  governanceTypes={governanceTypes}
-                  showComparison={false}
-                />
-              </div>
-
-              {/* Comparison Toggle Button - Centered */}
+            <div className="flex justify-center">
               <button
                 onClick={() => setShowComparison(!showComparison)}
                 className="flex items-center gap-1.5 px-4 py-2 bg-white/20 hover:bg-white/30 text-white rounded-lg text-sm font-medium transition-all border border-white/30"

@@ -28,13 +28,13 @@ export function GovernanceTypeSelector({
             <div>
               <p className="font-semibold text-[#00A3E0] mb-0.5">✓ Governance Templated if:</p>
               <ul className="space-y-0 list-disc pl-4 text-gray-700 text-xs">
-                <li>CSH Triage Guidelines (Cerner)</li>
+                <li>Pre-Approved Guidelines (Cerner)</li>
                 <li>EPSR list (Epic)</li>
                 <li>Radiology/Lab maintenance</li>
               </ul>
             </div>
             <div>
-              <p className="font-semibold text-[#BA4B9C] mb-0.5">✓ Full Governance if:</p>
+              <p className="font-semibold text-[#5D3A6E] mb-0.5">✓ Full Governance if:</p>
               <ul className="space-y-0 list-disc pl-4 text-gray-700 text-xs">
                 <li>New or not pre-approved</li>
                 <li>Clinical practice changes</li>

@@ -1,11 +1,10 @@
 import { useState, useMemo, useEffect } from 'react';
-import { MessageCircle, GitCompare } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { Header } from './components/Header';
 import { PhaseTimeline } from './components/PhaseTimeline';
 import { PhaseDashboard } from './components/PhaseDashboard';
 import { SophiaChat } from './components/SophiaChat';
 import { GovernanceTypeSelector } from './components/GovernanceTypeSelector';
-import { PathwayComparison } from './components/PathwayComparison';
 import { phasesData } from './data/phasesData';
 import { supabase, GovernanceType } from './lib/supabase';
 
@@ -13,8 +12,7 @@ function App() {
   const [selectedRole] = useState('all');
   const [selectedPhaseId, setSelectedPhaseId] = useState('intake');
   const [isChatOpen, setIsChatOpen] = useState(false);
-  const [showComparison, setShowComparison] = useState(false);
-  const [governanceTypes, setGovernanceTypes] = useState<GovernanceType[]>([]);
+    const [governanceTypes, setGovernanceTypes] = useState<GovernanceType[]>([]);
   const [selectedGovernanceTypeId, setSelectedGovernanceTypeId] = useState<string | null>(null);
 
   // Fetch governance types from database
@@ -88,30 +86,6 @@ function App() {
       />
 
       <main className="flex-1">
-        {/* Comparison Toggle Button - Centered */}
-        <div className="bg-[#56565B] border-b border-gray-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <div className="flex justify-center">
-              <button
-                onClick={() => setShowComparison(!showComparison)}
-                className="flex items-center gap-1.5 px-4 py-2 bg-white/20 hover:bg-white/30 text-white rounded-lg text-sm font-medium transition-all border border-white/30"
-              >
-                <GitCompare size={14} />
-                Compare Full vs Templated Governance
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Pathway Comparison */}
-        {showComparison && (
-          <div className="bg-gray-50 py-6 border-b border-gray-200">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <PathwayComparison />
-            </div>
-          </div>
-        )}
-
         <PhaseDashboard
           phase={selectedPhase}
           selectedRole={selectedRole}
@@ -122,7 +96,7 @@ function App() {
       {!isChatOpen && (
         <button
           onClick={() => setIsChatOpen(true)}
-          className="fixed bottom-6 right-6 w-16 h-16 bg-[#BA4896] hover:bg-[#A03D7F] text-white rounded-full shadow-lg hover:shadow-xl transition-all flex items-center justify-center z-40 hover:scale-110"
+          className="fixed bottom-6 right-6 w-16 h-16 bg-[#5D3A6E] hover:bg-[#4A2D57] text-white rounded-full shadow-lg hover:shadow-xl transition-all flex items-center justify-center z-40 hover:scale-110"
           aria-label="Open Sophia Chat"
         >
           <MessageCircle size={28} />

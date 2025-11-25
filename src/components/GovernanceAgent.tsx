@@ -39,77 +39,61 @@ export function GovernanceAgent() {
   };
 
   const quickActions = [
-    { text: "What happens at PeriSCOPE?", icon: Calendar },
-    { text: "What happens at SCOPE?", icon: Calendar },
+    { text: "What happens at the Review Meeting?", icon: Calendar },
+    { text: "How do I submit a Business Case?", icon: ClipboardList },
     { text: "My status is Further Review Needed", icon: ClipboardList },
     { text: "Explain the Design phase", icon: GitBranch },
-    { text: "What's the difference between Epic and Cerner?", icon: GitBranch },
-    { text: "When does FETR open?", icon: BookOpen }
+    { text: "What is the Approval phase?", icon: BookOpen },
+    { text: "How does prioritization work?", icon: BookOpen }
   ];
 
   const phases = [
     {
-      name: "Intake",
-      description: "Initial submission and internal review",
-      color: "#C71585",
+      name: "Submit",
+      description: "Submit Business Case and internal review",
+      color: "#5D3A6E",
     },
     {
-      name: "Vetting & Prioritization",
-      description: "PeriSCOPE and SCOPE review meetings",
-      color: "#4169E1",
+      name: "Review",
+      description: "Governance Review Meeting evaluation",
+      color: "#565658",
     },
     {
-      name: "Define",
-      description: "Detailed requirements gathering with Clinical Service Line",
-      color: "#800080",
+      name: "Approve",
+      description: "Service Line approval (if required)",
+      color: "#953309",
       optional: true,
     },
     {
       name: "Design",
       description: "Design sessions and approvals",
-      color: "#FF8C00",
+      color: "#6F457D",
     },
     {
-      name: "Develop & Deploy",
+      name: "Build & Launch",
       description: "Build, test, and release",
-      color: "#008B8B",
+      color: "#00AE9D",
     }
   ];
 
   const meetings = [
     {
-      name: "PeriSCOPE Meeting",
-      phase: "Vetting & Prioritization",
-      purpose: "Initial vetting of enhancement requests after intake",
-      attendees: ["Change Mgmt Program Manager (lead)", "Clinical Informaticists", "IT Representatives"],
+      name: "Governance Review Meeting",
+      phase: "Review",
+      purpose: "Evaluate requests for completeness, alignment, and priority",
+      attendees: ["Program Manager (lead)", "Review Committee", "Clinical Informaticists"],
     },
     {
-      name: "SCOPE Meeting",
-      phase: "Vetting & Prioritization",
-      purpose: "Prioritization and determination if Define is needed",
-      attendees: ["IT Process Owner", "Clinical Leadership", "Change Management"],
+      name: "Service Line Approval Meeting",
+      phase: "Approve",
+      purpose: "Service Line review and approval for practice changes",
+      ledBy: "Requesting Clinical Informaticist with Service Line representative",
     },
     {
-      name: "CLS Define Body Meeting",
-      phase: "Define",
-      purpose: "Detailed requirements review with service line",
-      ledBy: "Requesting Clinical Informaticist with CLS group representative",
-    },
-    {
-      name: "Effort Scoring Meeting",
-      phase: "Vetting & Prioritization",
-      purpose: "Estimate resource requirements",
-      timing: "After Prioritization Task",
-    },
-    {
-      name: "Refinement (Epic)",
+      name: "Design Sessions",
       phase: "Design",
-      purpose: "Design review and refinement for Epic requests",
-    },
-    {
-      name: "Design Review Call (Cerner)",
-      phase: "Design",
-      purpose: "Design review for Cerner requests",
+      purpose: "Design review and technical planning",
+      attendees: ["Requesting CI (lead)", "IT Applications", "Regional CIs"],
     }
   ];
 
@@ -118,40 +102,40 @@ export function GovernanceAgent() {
       name: "Requesting Clinical Informaticist",
       color: "#87CEEB",
       responsibilities: [
-        "Submit CI Intake Form to create Demand",
-        "Respond to Further Review requests (ticket returns to you)",
-        "Lead Define phase - work with CLS group representative",
-        "Participate in design sessions",
-        "Host design sessions with IT (Epic only)"
+        "Submit Business Case to create request",
+        "Respond to Further Review requests",
+        "Lead Approval phase - work with Service Line",
+        "Schedule and lead design sessions",
+        "Coordinate with validators during Build"
       ]
     },
     {
-      name: "Change Mgmt Program Manager",
+      name: "Program Manager",
       color: "#DDA0DD",
       responsibilities: [
-        "Add items to PeriSCOPE agenda when Vetting Status: Ready for Agenda",
-        "Update status based on PeriSCOPE decisions",
-        "Manage vetting task throughout process"
+        "Add items to Review Meeting agenda",
+        "Present requests at Review Meeting",
+        "Update status based on Review decisions",
+        "Track progress throughout process"
       ]
     },
     {
       name: "IT Process Owner",
       color: "#90EE90",
       responsibilities: [
-        "Manage prioritization task",
-        "Participate in SCOPE meetings",
-        "Assign IT resources after design complete"
+        "Participate in Review Committee",
+        "Assign IT resources after design complete",
+        "Manage release planning"
       ]
     },
     {
       name: "IT Analyst",
       color: "#FFD700",
       responsibilities: [
-        "Schedule design sessions (once resources assigned)",
+        "Participate in design sessions",
         "Build in Non-Prod environment",
         "Update status to Testing and email validators",
         "Build in Prod environment",
-        "Assign release dates",
         "Update all build-related statuses"
       ]
     }
@@ -180,7 +164,7 @@ export function GovernanceAgent() {
 
   const renderProcessOverview = () => (
     <div className="p-6 overflow-y-auto h-full">
-      <h2 className="text-2xl font-bold mb-4 text-gray-800">SPM Governance Process Overview</h2>
+      <h2 className="text-2xl font-bold mb-4 text-gray-800">EHR Governance Process Overview</h2>
 
       <div className="space-y-4">
         {phases.map((phase, idx) => (
@@ -195,7 +179,7 @@ export function GovernanceAgent() {
       <div className="mt-6 p-4 bg-[#00A3E0]/10 rounded-lg">
         <h3 className="font-bold mb-2 text-gray-800">Process Flow:</h3>
         <div className="text-sm text-gray-700">
-          Intake → Vetting & Prioritization → Define (optional) → Design → Develop & Deploy
+          Submit → Review → Approve (if needed) → Design → Build & Launch
         </div>
       </div>
     </div>
@@ -269,7 +253,7 @@ export function GovernanceAgent() {
             />
             <div>
               <h1 className="text-2xl font-bold">Sophia</h1>
-              <p className="text-sm opacity-90">Your SPM Governance Assistant</p>
+              <p className="text-sm opacity-90">Your EHR Governance Assistant</p>
             </div>
           </div>
           <div className="flex gap-2 items-center">
@@ -359,29 +343,29 @@ export function GovernanceAgent() {
                     <img
                       src="/Cheerful Woman with Voluminous Curls.png"
                       alt="Sophia"
-                      className="w-32 h-32 rounded-full border-4 border-[#BA4B9C]/20 shadow-xl mb-6"
+                      className="w-32 h-32 rounded-full border-4 border-[#5D3A6E]/20 shadow-xl mb-6"
                     />
-                    <h2 className="text-3xl font-bold text-[#BA4B9C] mb-4">
-                      Hi! I'm Sophia, your SPM Governance Assistant
+                    <h2 className="text-3xl font-bold text-[#5D3A6E] mb-4">
+                      Hi! I'm Sophia, your EHR Governance Assistant
                     </h2>
                     <p className="text-lg text-gray-700 max-w-2xl mb-6">
                       Ask me anything about the enhancement request process:
                     </p>
                     <ul className="text-left text-gray-600 space-y-2 mb-8">
-                      <li>• What happens at meetings (PeriSCOPE, SCOPE, etc.)?</li>
+                      <li>• What happens at the Review Meeting?</li>
                       <li>• Who's responsible for tasks?</li>
                       <li>• What do status updates mean?</li>
                       <li>• How to navigate any phase?</li>
                     </ul>
                     <p className="text-sm text-gray-500">
-                      Try: "What happens at PeriSCOPE?" or "My status is Further Review Needed"
+                      Try: "What happens at Review?" or "My status is Further Review Needed"
                     </p>
                   </div>
                 ) : (
                   chatHistory.map((msg, idx) => (
                     <div key={idx} className={`flex ${msg.is_user ? 'justify-end' : 'justify-start'}`}>
                       <div className={`max-w-2xl ${
-                        msg.is_user ? 'bg-[#BA4B9C] text-white' : 'bg-gray-100 text-gray-800'
+                        msg.is_user ? 'bg-[#5D3A6E] text-white' : 'bg-gray-100 text-gray-800'
                       } rounded-lg p-4 shadow`}>
                         <div className="whitespace-pre-line text-sm leading-relaxed">{msg.message}</div>
                       </div>
@@ -409,14 +393,14 @@ export function GovernanceAgent() {
                     value={inputMessage}
                     onChange={(e) => setInputMessage(e.target.value)}
                     onKeyPress={(e) => e.key === 'Enter' && handleSend()}
-                    placeholder="Ask me anything about the SPM governance process..."
+                    placeholder="Ask me anything about the EHR governance process..."
                     className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                     disabled={isLoading}
                   />
                   <button
                     onClick={handleSend}
                     disabled={isLoading || !inputMessage.trim()}
-                    className="px-6 py-3 bg-[#BA4B9C] text-white rounded-lg hover:bg-[#a4428b] disabled:bg-gray-300 disabled:cursor-not-allowed flex items-center gap-2 font-medium transition-colors"
+                    className="px-6 py-3 bg-[#5D3A6E] text-white rounded-lg hover:bg-[#4A2D57] disabled:bg-gray-300 disabled:cursor-not-allowed flex items-center gap-2 font-medium transition-colors"
                   >
                     <Send size={20} />
                     Send

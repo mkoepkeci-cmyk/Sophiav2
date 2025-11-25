@@ -8,13 +8,13 @@ export function PathwayComparison({ className = '' }: PathwayComparisonProps) {
   const comparisonData = [
     {
       aspect: 'Phases',
-      fullGov: 'Intake → Vetting → Prioritization → Define → Design → Develop → Deploy',
-      templated: 'Intake → Design → Develop → Deploy',
+      fullGov: 'Submit → Review → Prioritize → Approve → Design → Build → Launch',
+      templated: 'Submit → Design → Build → Launch',
       icon: FileText
     },
     {
       aspect: 'Governance Meetings',
-      fullGov: 'PeriSCOPE, SCOPE, possibly CLS Define',
+      fullGov: 'Initial Review, Priority Review, possibly Define',
       templated: 'None - bypasses governance meetings',
       icon: Users
     },
@@ -26,7 +26,7 @@ export function PathwayComparison({ className = '' }: PathwayComparisonProps) {
     },
     {
       aspect: 'Approval Requirements',
-      fullGov: 'Multiple: PeriSCOPE, SCOPE, potentially CLS',
+      fullGov: 'Multiple: Initial Review, Priority Review, potentially Define',
       templated: 'Pre-approved through guidelines',
       icon: CheckCircle
     },
@@ -52,7 +52,7 @@ export function PathwayComparison({ className = '' }: PathwayComparisonProps) {
           <thead>
             <tr className="bg-gray-50 border-b border-gray-200">
               <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">Aspect</th>
-              <th className="px-6 py-4 text-left text-sm font-semibold text-[#BA4B9C]">
+              <th className="px-6 py-4 text-left text-sm font-semibold text-[#5D3A6E]">
                 Full Governance
               </th>
               <th className="px-6 py-4 text-left text-sm font-semibold text-[#00A3E0]">
@@ -84,33 +84,33 @@ export function PathwayComparison({ className = '' }: PathwayComparisonProps) {
 
       <div className="grid md:grid-cols-2 gap-6 p-6 bg-gray-50">
         <div className="space-y-3">
-          <h4 className="font-bold text-[#BA4B9C] flex items-center gap-2">
+          <h4 className="font-bold text-[#5D3A6E] flex items-center gap-2">
             <CheckCircle size={20} />
             Use Full Governance if:
           </h4>
           <ul className="space-y-2 text-sm text-gray-700">
             <li className="flex items-start gap-2">
-              <CheckCircle className="text-[#BA4B9C] flex-shrink-0 mt-0.5" size={16} />
+              <CheckCircle className="text-[#5D3A6E] flex-shrink-0 mt-0.5" size={16} />
               <span>Request is for something new or not previously approved</span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle className="text-[#BA4B9C] flex-shrink-0 mt-0.5" size={16} />
-              <span>Request involves clinical practice changes</span>
+              <CheckCircle className="text-[#5D3A6E] flex-shrink-0 mt-0.5" size={16} />
+              <span>Request involves practice changes</span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle className="text-[#BA4B9C] flex-shrink-0 mt-0.5" size={16} />
+              <CheckCircle className="text-[#5D3A6E] flex-shrink-0 mt-0.5" size={16} />
               <span>Request impacts multiple regions/markets</span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle className="text-[#BA4B9C] flex-shrink-0 mt-0.5" size={16} />
-              <span>Request requires clinical service line review</span>
+              <CheckCircle className="text-[#5D3A6E] flex-shrink-0 mt-0.5" size={16} />
+              <span>Request requires service line review</span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle className="text-[#BA4B9C] flex-shrink-0 mt-0.5" size={16} />
+              <CheckCircle className="text-[#5D3A6E] flex-shrink-0 mt-0.5" size={16} />
               <span>System-wide policy or initiative</span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle className="text-[#BA4B9C] flex-shrink-0 mt-0.5" size={16} />
+              <CheckCircle className="text-[#5D3A6E] flex-shrink-0 mt-0.5" size={16} />
               <span>When in doubt - default to Full Governance</span>
             </li>
           </ul>
@@ -124,7 +124,7 @@ export function PathwayComparison({ className = '' }: PathwayComparisonProps) {
           <ul className="space-y-2 text-sm text-gray-700">
             <li className="flex items-start gap-2">
               <CheckCircle className="text-[#00A3E0] flex-shrink-0 mt-0.5" size={16} />
-              <span>Request is in CSH Triage Guidelines (Cerner)</span>
+              <span>Request is in Pre-Approved Guidelines (Cerner)</span>
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle className="text-[#00A3E0] flex-shrink-0 mt-0.5" size={16} />
@@ -136,7 +136,7 @@ export function PathwayComparison({ className = '' }: PathwayComparisonProps) {
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle className="text-[#00A3E0] flex-shrink-0 mt-0.5" size={16} />
-              <span>Request is Pharmacy-related (SCI Team only)</span>
+              <span>Request is Pharmacy-related (CI Team only)</span>
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle className="text-[#00A3E0] flex-shrink-0 mt-0.5" size={16} />
@@ -162,7 +162,7 @@ export function PathwayComparison({ className = '' }: PathwayComparisonProps) {
             <p className="text-sm text-gray-700">
               "All items are considered Full Governance unless the Governance Templated process has
               already been established." If unsure, select Full Governance - requests can always be
-              moved to templated pathway if appropriate. The CM PgM can reroute if a request qualifies
+              moved to templated pathway if appropriate. The Program Manager can reroute if a request qualifies
               for Governance Templated.
             </p>
           </div>
@@ -174,17 +174,17 @@ export function PathwayComparison({ className = '' }: PathwayComparisonProps) {
         <div className="space-y-2 text-sm text-gray-700">
           <p className="flex items-start gap-2">
             <CheckCircle className="text-[#00A3E0] flex-shrink-0 mt-0.5" size={16} />
-            <span>Both pathways are tracked in Strategic Planning Workspace (SPW)</span>
+            <span>Both pathways are tracked in the ALM</span>
           </p>
           <p className="flex items-start gap-2">
             <CheckCircle className="text-[#00A3E0] flex-shrink-0 mt-0.5" size={16} />
             <span>
-              Governance Templated requests appear in Design lists (skip Vetting/Prioritization lists)
+              Governance Templated requests appear in Design lists (skip Review/Prioritization lists)
             </span>
           </p>
           <p className="flex items-start gap-2">
             <CheckCircle className="text-[#00A3E0] flex-shrink-0 mt-0.5" size={16} />
-            <span>Use DMND number to track in all cases</span>
+            <span>Use Request number to track in all cases</span>
           </p>
         </div>
       </div>

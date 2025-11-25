@@ -24,7 +24,7 @@ export function ChatMessage({ message }: ChatMessageProps) {
   return (
     <div className={`flex gap-3 ${isUser ? 'flex-row-reverse' : 'flex-row'} mb-4`}>
       <div className={`flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center ${
-        isUser ? 'bg-[#4169E1]' : 'bg-[#A7226E]'
+        isUser ? 'bg-[#4169E1]' : 'bg-[#5D3A6E]'
       }`}>
         {isUser ? (
           <User className="w-5 h-5 text-white" strokeWidth={1.5} />

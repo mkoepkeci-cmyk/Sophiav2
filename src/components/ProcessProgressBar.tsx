@@ -26,9 +26,9 @@ export function ProcessProgressBar({ steps, progress }: ProcessProgressBarProps)
             <div key={step.id} className="flex items-start gap-3">
               <div className="flex-shrink-0 mt-0.5">
                 {isCompleted ? (
-                  <CheckCircle2 className="w-5 h-5 text-[#A7226E]" />
+                  <CheckCircle2 className="w-5 h-5 text-[#5D3A6E]" />
                 ) : isCurrent ? (
-                  <Circle className="w-5 h-5 text-[#A7226E] fill-[#FCE7F3]" />
+                  <Circle className="w-5 h-5 text-[#5D3A6E] fill-[#FCE7F3]" />
                 ) : (
                   <Circle className="w-5 h-5 text-slate-300" />
                 )}
@@ -51,12 +51,12 @@ export function ProcessProgressBar({ steps, progress }: ProcessProgressBarProps)
               </div>
 
               {isCompleted && (
-                <span className="text-xs font-semibold text-[#A7226E] bg-[#FCE7F3] px-2 py-1 rounded-full">
+                <span className="text-xs font-semibold text-[#5D3A6E] bg-[#FCE7F3] px-2 py-1 rounded-full">
                   Done
                 </span>
               )}
               {isCurrent && (
-                <span className="text-xs font-semibold text-[#A7226E] bg-[#FCE7F3] px-2 py-1 rounded-full">
+                <span className="text-xs font-semibold text-[#5D3A6E] bg-[#FCE7F3] px-2 py-1 rounded-full">
                   Current
                 </span>
               )}
@@ -74,7 +74,7 @@ export function ProcessProgressBar({ steps, progress }: ProcessProgressBarProps)
         </div>
         <div className="w-full bg-slate-100 rounded-full h-2 mt-2">
           <div
-            className="bg-[#A7226E] h-2 rounded-full transition-all duration-500"
+            className="bg-[#5D3A6E] h-2 rounded-full transition-all duration-500"
             style={{ width: `${(completedSteps.length / steps.length) * 100}%` }}
           />
         </div>

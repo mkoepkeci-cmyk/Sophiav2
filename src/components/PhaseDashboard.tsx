@@ -38,7 +38,7 @@ export function PhaseDashboard({ phase, selectedRole }: PhaseDashboardProps) {
   const outcomeIcons: Record<string, React.ReactNode> = {
     '✅': <CheckCircle className="text-[#00A3E0]" size={20} />,
     '⚠️': <AlertTriangle className="text-[#F3781E]" size={20} />,
-    '❌': <XCircle className="text-[#BA4B9C]" size={20} />,
+    '❌': <XCircle className="text-[#5D3A6E]" size={20} />,
     '🔄': <RefreshCw className="text-[#00A3E0]" size={20} />,
     '👥': <Users className="text-[#00A3E0]" size={20} />,
     '🎨': <ClipboardList className="text-[#7DE0A7]" size={20} />,
@@ -74,7 +74,7 @@ export function PhaseDashboard({ phase, selectedRole }: PhaseDashboardProps) {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-3 border-b-2 font-medium transition-colors whitespace-nowrap ${
                   isActive
-                    ? 'border-[#BA4B9C] text-[#BA4B9C]'
+                    ? 'border-[#5D3A6E] text-[#5D3A6E]'
                     : 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300'
                 }`}
               >
@@ -99,7 +99,7 @@ export function PhaseDashboard({ phase, selectedRole }: PhaseDashboardProps) {
         {activeTab === 'notifications' && (
           <div className="space-y-6">
             <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-              <Bell className="text-[#BA4B9C]" size={24} />
+              <Bell className="text-[#5D3A6E]" size={24} />
               How You'll Be Notified
             </h3>
 
@@ -122,7 +122,7 @@ export function PhaseDashboard({ phase, selectedRole }: PhaseDashboardProps) {
                 <div className="flex items-start gap-3">
                   <RefreshCw className="text-[#00A3E0] flex-shrink-0 mt-1" size={20} />
                   <div>
-                    <h4 className="font-semibold text-gray-900 mb-2">Status Change in SPW</h4>
+                    <h4 className="font-semibold text-gray-900 mb-2">Status Change in ALM</h4>
                     <p className="text-gray-700">{phase.notifications.statusChange}</p>
                   </div>
                 </div>
@@ -158,7 +158,7 @@ export function PhaseDashboard({ phase, selectedRole }: PhaseDashboardProps) {
         {activeTab === 'responsibilities' && (
           <div className="space-y-6">
             <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-              <Users className="text-[#BA4B9C]" size={24} />
+              <Users className="text-[#5D3A6E]" size={24} />
               Who Does What
             </h3>
 
@@ -170,7 +170,7 @@ export function PhaseDashboard({ phase, selectedRole }: PhaseDashboardProps) {
                 <ul className="space-y-2">
                   {resp.actions.map((action, actionIndex) => (
                     <li key={actionIndex} className="flex gap-3 items-start">
-                      <span className="text-[#BA4B9C] font-bold flex-shrink-0">•</span>
+                      <span className="text-[#5D3A6E] font-bold flex-shrink-0">•</span>
                       <span className="text-gray-700">{action}</span>
                     </li>
                   ))}
@@ -188,7 +188,7 @@ export function PhaseDashboard({ phase, selectedRole }: PhaseDashboardProps) {
         {activeTab === 'troubleshooting' && (
           <div className="space-y-6">
             <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-              <AlertCircle className="text-[#BA4B9C]" size={24} />
+              <AlertCircle className="text-[#5D3A6E]" size={24} />
               Common Issues & Solutions
             </h3>
 
@@ -205,7 +205,7 @@ export function PhaseDashboard({ phase, selectedRole }: PhaseDashboardProps) {
                     </div>
                     {item.contactRole && (
                       <p className="text-sm text-gray-600">
-                        Contact: <span className="font-medium text-[#BA4B9C]">{item.contactRole}</span>
+                        Contact: <span className="font-medium text-[#5D3A6E]">{item.contactRole}</span>
                       </p>
                     )}
                   </div>

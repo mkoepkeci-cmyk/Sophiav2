@@ -9,16 +9,13 @@ export function QuickActions({ onOpenSophia }: QuickActionsProps) {
     <div className="bg-white border-t border-gray-200 shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <div className="flex flex-wrap items-center justify-center gap-3">
-          {/* Open SPW */}
-          <a
-            href="https://commonspirit.service-now.com"
-            target="_blank"
-            rel="noopener noreferrer"
+          {/* Open Project Workspace */}
+          <button
             className="flex items-center gap-2 px-4 py-2 bg-[#7DE0A7] hover:bg-[#6fc796] text-white rounded-lg transition-colors font-medium text-sm"
           >
             <ExternalLink size={16} />
-            Open SPW
-          </a>
+            Open Workspace
+          </button>
 
           {/* Download Guide */}
           <button
@@ -38,19 +35,18 @@ export function QuickActions({ onOpenSophia }: QuickActionsProps) {
           </button>
 
           {/* Contact Help */}
-          <a
-            href="mailto:support@commonspirit.org"
+          <button
             className="flex items-center gap-2 px-4 py-2 bg-[#F3781E] hover:bg-[#db6a1a] text-white rounded-lg transition-colors font-medium text-sm"
           >
             <Phone size={16} />
             Contact Help
-          </a>
+          </button>
 
           {/* Ask Sophia */}
           {onOpenSophia && (
             <button
               onClick={onOpenSophia}
-              className="flex items-center gap-2 px-4 py-2 bg-[#BA4B9C] hover:bg-[#a4428b] text-white rounded-lg transition-colors font-medium text-sm"
+              className="flex items-center gap-2 px-4 py-2 bg-[#5D3A6E] hover:bg-[#4A2D57] text-white rounded-lg transition-colors font-medium text-sm"
             >
               <MessageCircle size={16} />
               Ask Sophia
